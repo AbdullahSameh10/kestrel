@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel — request tracing for production teams</title>
+<meta name="description" content="Kestrel collects traces, logs and metrics from every service in one timeline, so a failing request is traced to the exact span that broke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top"><i></i>KESTREL</a>
+  <nav class="nav">
+    <a href="#platform">PLATFORM</a>
+    <a href="#docs">DOCS</a>
+    <a href="#changelog">CHANGELOG</a>
+    <a href="#signin">SIGN IN</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="lede">
+      <p class="eyebrow">01 — REQUEST TRACING FOR PRODUCTION TEAMS</p>
+      <h1>Every request,<br>before it<br><em>breaks.</em></h1>
+      <p class="sub">Traces, logs and metrics from every service in one<br> timeline, so the fix starts where the request died.</p>
+      <div class="actions">
+        <a class="btn primary" href="#start">Start a trace</a>
+        <a class="btn ghost" href="#docs">Read the docs</a>
+      </div>
+      <p class="micro">SOC 2 TYPE II · 99.99% UPTIME · 14 REGIONS · NO AGENT REQUIRED</p>
+      <div class="log">
+        <div class="log-row"><span class="lt">12:04:18</span><span class="lr">GET&nbsp; /v2/orders</span><span class="ls ok">200</span><span class="ld">41 ms</span></div>
+        <div class="log-row"><span class="lt">12:04:19</span><span class="lr">POST /v2/checkout</span><span class="ls err">500</span><span class="ld">412 ms</span></div>
+        <div class="log-row"><span class="lt">12:04:19</span><span class="lr">GET&nbsp; /v2/health</span><span class="ls ok">200</span><span class="ld">2 ms</span></div>
+      </div>
+    </div>
+
+    <aside class="trace">
+      <div class="trace-head">
+        <span class="trace-id">TRACE 7F3A9C·C21</span>
+        <span class="trace-total">412 MS</span>
+        <span class="chip">200 OK</span>
+      </div>
+      <div class="trace-sub">
+        <span class="route">POST&nbsp;&nbsp; api.kestrel.dev/v2/orders</span>
+        <span class="spans">7 SPANS</span>
+      </div>
+
+      <div class="waterfall">
+        <div class="span"><span class="n">POST /v2/orders</span><span class="svc">gateway</span><span class="track"><i class="bar lime" style="margin-left:0%;width:100%"></i></span><span class="dur">412 ms</span></div>
+        <div class="span"><span class="n">auth.verify</span><span class="svc">identity</span><span class="track"><i class="bar" style="margin-left:1.456%;width:4.369%"></i></span><span class="dur">18 ms</span></div>
+        <div class="span"><span class="n">orders.create</span><span class="svc">orders</span><span class="track"><i class="bar" style="margin-left:6.796%;width:69.417%"></i></span><span class="dur">286 ms</span></div>
+        <div class="span"><span class="n">inventory.reserve</span><span class="svc">inventory</span><span class="track"><i class="bar" style="margin-left:9.709%;width:34.223%"></i></span><span class="dur">141 ms</span></div>
+        <div class="span"><span class="n">pg.query</span><span class="svc">orders-db</span><span class="track"><i class="bar" style="margin-left:12.621%;width:23.301%"></i></span><span class="dur">96 ms</span></div>
+        <div class="span"><span class="n">stripe.charge</span><span class="svc">payments</span><span class="track"><i class="bar warn" style="margin-left:17.961%;width:17.961%"></i></span><span class="dur">74 ms</span></div>
+        <div class="span"><span class="n">cache.set</span><span class="svc">redis-01</span><span class="track"><i class="bar" style="margin-left:72.816%;width:0.971%"></i></span><span class="dur">4 ms</span></div>
+      </div>
+
+      <div class="axis">
+        <div class="ax">
+          <span class="tick" style="left:0%">0</span>
+          <span class="tick" style="left:25%">100</span>
+          <span class="tick" style="left:50%">200</span>
+          <span class="tick" style="left:75%">300</span>
+          <span class="tick" style="left:100%">400</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="k">p50</span><span class="v">41 ms</span></div>
+        <div class="stat"><span class="k">p95</span><span class="v">210 ms</span></div>
+        <div class="stat"><span class="k">p99</span><span class="v">412 ms</span></div>
+        <div class="stat"><span class="k">ERRORS</span><span class="v">0.03%</span></div>
+      </div>
+
+      <div class="spark">
+        <div class="spark-head"><span>REQUESTS / MIN — LAST 60 MIN</span><span class="now">1,214 NOW</span></div>
+        <div class="spark-bars">
+          <i style="height:6px;opacity:.9"></i><i style="height:9px;opacity:.45"></i><i style="height:7px;opacity:.45"></i><i style="height:12px;opacity:.9"></i><i style="height:10px;opacity:.45"></i><i style="height:14px;opacity:.45"></i><i style="height:11px;opacity:.9"></i><i style="height:16px;opacity:.45"></i><i style="height:13px;opacity:.45"></i><i style="height:9px;opacity:.9"></i><i style="height:12px;opacity:.45"></i><i style="height:15px;opacity:.45"></i><i style="height:18px;opacity:.9"></i><i style="height:14px;opacity:.45"></i><i style="height:11px;opacity:.45"></i><i style="height:13px;opacity:.9"></i><i style="height:17px;opacity:.45"></i><i style="height:21px;opacity:.45"></i><i style="height:16px;opacity:.9"></i><i style="height:12px;opacity:.45"></i><i style="height:14px;opacity:.45"></i><i style="height:18px;opacity:.9"></i><i style="height:22px;opacity:.45"></i><i style="height:19px;opacity:.45"></i><i style="height:15px;opacity:.9"></i><i style="height:13px;opacity:.45"></i><i style="height:17px;opacity:.45"></i><i style="height:20px;opacity:.9"></i><i style="height:24px;opacity:.45"></i><i style="height:18px;opacity:.45"></i>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="band" id="platform">
+    <div class="cell"><span class="k">INGEST</span><span class="v">1.2M / min</span><span class="s">events across every service</span></div>
+    <div class="cell"><span class="k">RETENTION</span><span class="v">30 days</span><span class="s">hot storage, 1 year cold</span></div>
+    <div class="cell"><span class="k">SDKS</span><span class="v">9</span><span class="s">Node, Go, Python, Ruby, PHP +4</span></div>
+    <div class="cell"><span class="k">REGIONS</span><span class="v">14</span><span class="s">us-east, eu-west, ap-south</span></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>SOC 2 TYPE II</span>
+  <span>GDPR READY</span>
+  <span class="status"><i></i>ALL SYSTEMS OPERATIONAL</span>
+  <span class="copy">© 2026 KESTREL SYSTEMS</span>
+</footer>
+
+</body>
+</html>
